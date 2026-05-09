@@ -1,4 +1,4 @@
-# 🌟 LYN Beauty - AI-Integrated Beauty E-commerce Platform with Fake Review Detection
+<!-- # 🌟 LYN Beauty - AI-Integrated Beauty E-commerce Platform with Fake Review Detection
 
 ## 📋 Giới thiệu
 
@@ -314,4 +314,321 @@ Nếu bạn có câu hỏi hoặc gặp vấn đề:
 
 ---
 
-**Made with ❤️ by LYN Beauty Team**
+**Made with ❤️ by LYN Beauty Team** -->
+# LYN Beauty - AI-Integrated Beauty E-commerce Platform with Fake Review Detection
+
+## Introduction
+
+LYN Beauty is a modern e-commerce platform specializing in beauty products, integrated with advanced AI technology to detect and filter fake reviews. The project combines a robust backend, a user-friendly interface, and an intelligent machine learning model.
+
+## Key Features
+
+### E-commerce Features
+- Product management (add, edit, delete, search)
+- Shopping cart and online payment (Stripe, PayPal)
+- Order management and tracking
+- User management with JWT authentication
+- Discount codes and promotions
+
+### AI and Fraud Detection
+- Fake review detection using Machine Learning
+- Comment sentiment analysis
+- Ambiguous review alert system
+- Analytics dashboard
+
+### Payment Features
+- Stripe integration
+- Invoice management
+
+### Administration
+- Admin dashboard
+- Sales and revenue statistics
+- Product category management
+
+## Screenshots
+
+### Home Page
+![Home Page](./Screenshot%20from%202026-05-09%2018-32-04.png)
+
+### Product Catalog
+![Product Catalog](./Screenshot%20from%202026-05-09%2018-33-47.png)
+
+### Product Detail
+![Product Detail](./Screenshot%20from%202026-05-09%2018-34-06.png)
+
+### Shopping Cart
+![Shopping Cart](./Screenshot%20from%202026-05-09%2018-35-36.png)
+
+### Checkout
+![Checkout](./Screenshot%20from%202026-05-09%2018-35-48.png)
+
+### Order History
+![Order History](./Screenshot%20from%202026-05-09%2018-36-07.png)
+
+### Admin Dashboard
+![Admin Dashboard](./Screenshot%20from%202026-05-09%2018-36-34.png)
+
+### Product Management
+![Product Management](./Screenshot%20from%202026-05-09%2018-36-45.png)
+
+### Create Product
+![Create Product](./Screenshot%20from%202026-05-09%2018-36-56.png)
+
+### Fraud Detection — Flagged Review
+![Fraud Detected](./Screenshot%20from%202026-05-09%2018-37-06.png)
+
+This screenshot shows the fraud detection system identifying a suspicious review. The model has flagged the review as potentially fake, displaying a warning label and the contributing risk factors such as rating anomaly, short review length, and behavioral pattern mismatch.
+
+### Fraud Detection — Legitimate Review
+![Review Passed](./Screenshot%20from%202026-05-09%2018-37-31.png)
+
+This screenshot shows a review that passed the fraud detection check. The system has verified that the review meets authenticity criteria across all evaluated features, including sentiment consistency, user history, and timing patterns.
+
+### Add Review
+![Add Review](./Screenshot%20from%202026-05-09%2018-37-59.png)
+
+### Analytics and Statistics
+![Analytics](./Screenshot%20from%202026-05-09%2018-38-11.png)
+
+### Coupon Management
+![Coupons](./Screenshot%20from%202026-05-09%2018-38-27.png)
+
+### User Management
+![Users](./Screenshot%20from%202026-05-09%2018-38-55.png)
+
+## Project Architecture
+
+```
+project/
+├── backend/                    # Node.js/Express backend
+│   ├── controllers/            # API handler logic
+│   ├── models/                 # Mongoose schemas
+│   ├── routes/                 # API routes
+│   ├── middleware/             # Authentication middleware
+│   ├── lib/                    # Libraries (DB, Email, Storage)
+│   └── server.js              # Entry point
+├── frontend/vite-project/     # React + Vite frontend
+│   ├── src/
+│   │   ├── components/        # React components
+│   │   ├── pages/             # Web pages
+│   │   ├── stores/            # State management
+│   │   └── services/          # API calls
+│   └── package.json
+└── ml-service/                # Machine Learning service
+    ├── predict.py             # Prediction model
+    ├── fraud_model.pkl        # Trained model
+    └── scaler.pkl             # Data scaler
+```
+
+## Installation Guide
+
+### System Requirements
+- Node.js: v18.0 or higher
+- Python: v3.8 or higher
+- MongoDB: v5.0 or higher
+- Redis: v6.0 or higher
+
+### 1. Backend Setup
+
+```bash
+# Install dependencies
+npm install
+
+# Create .env file
+cp .env.example .env
+
+# Configure environment variables (see .env section below)
+
+# Run in development mode
+npm run dev
+
+# Run in production mode
+npm start
+```
+
+### 2. Frontend Setup
+
+```bash
+cd frontend/vite-project
+
+# Install dependencies
+npm install
+
+# Run dev server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+### 3. ML Service Setup
+
+```bash
+cd ml-service
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# or
+venv\Scripts\activate     # Windows
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run service
+python predict.py
+```
+
+## Environment Variables (.env)
+
+```
+# Database
+MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net/dbname
+
+# JWT
+JWT_SECRET=your_jwt_secret_key
+JWT_EXPIRE=7d
+
+# Stripe
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_PUBLISHABLE_KEY=pk_test_...
+
+# Cloudinary
+CLOUDINARY_NAME=your_name
+CLOUDINARY_KEY=your_key
+CLOUDINARY_SECRET=your_secret
+
+# Email
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_app_password
+
+# Redis
+REDIS_URL=redis://localhost:6379
+
+# ML Service
+ML_SERVICE_URL=http://localhost:5000
+```
+
+## API Documentation
+
+### Authentication
+```
+POST /api/auth/register      - Register account
+POST /api/auth/login         - Login
+POST /api/auth/logout        - Logout
+POST /api/auth/refresh       - Refresh token
+```
+
+### Products
+```
+GET    /api/products          - List products
+GET    /api/products/:id      - Product detail
+POST   /api/products          - Create product (Admin)
+PUT    /api/products/:id      - Update product (Admin)
+DELETE /api/products/:id      - Delete product (Admin)
+```
+
+### Reviews and Fraud Detection
+```
+GET  /api/reviews/:productId  - Get product reviews
+POST /api/reviews             - Add review
+POST /api/predict/fraud       - Check for fake review
+```
+
+### Cart and Orders
+```
+POST /api/cart/add            - Add to cart
+GET  /api/cart                - Get cart
+POST /api/orders              - Create order
+GET  /api/orders              - Order history
+```
+
+### Admin
+```
+GET  /api/analytics/stats     - Sales statistics
+GET  /api/analytics/revenue   - Revenue data
+```
+
+## Technology Stack
+
+### Backend
+- Express.js — Web framework
+- MongoDB — Database
+- Mongoose — ODM
+- JWT — Authentication
+- Stripe — Payment processing
+- Cloudinary — Image storage
+- Redis — Cache and session management
+- Nodemailer — Email delivery
+
+### Frontend
+- React 18 — UI library
+- Vite — Build tool
+- Tailwind CSS — Styling
+- Zustand — State management
+- Axios — HTTP client
+
+### Machine Learning
+- Python — Language
+- scikit-learn — ML library
+- pandas — Data processing
+- numpy — Numerical computing
+
+## Detailed Directory Structure
+
+### Backend Controllers
+- `auth.controller.js` — User authentication
+- `product.controller.js` — Product management
+- `review.controller.js` — Review management
+- `predict.controller.js` — Fraud detection (calls ML service)
+- `order.controller.js` — Order management
+- `payment.controller.js` — Payment processing
+- `cart.controller.js` — Shopping cart
+- `coupon.controller.js` — Discount codes
+- `analytics.controller.js` — Statistics
+
+### Frontend Components
+- `Navbar.jsx` — Navigation
+- `ProductCard.jsx` — Product display
+- `FraudChecker.jsx` — Fraud check UI
+- `AddReview.jsx` — Add review form
+- `CartItem.jsx` — Cart item
+- `OrderSummary.jsx` — Order summary
+- `AnalyticsTab.jsx` — Analytics dashboard
+
+## Fraud Detection Model
+
+The ML model evaluates the following features:
+- Star rating
+- Review text length
+- Review submission time
+- User review history
+- Correlation with other reviews
+- Text sentiment analysis
+
+Accuracy: approximately 95% in detecting fake reviews.
+
+## Contributing
+
+1. Fork the project
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+## Contact and Support
+
+For questions or issues:
+- Email: support@lynbeauty.com
+- Issues: [GitHub Issues](https://github.com/yourusername/lynbeauty/issues)
+- Discussions: [GitHub Discussions](https://github.com/yourusername/lynbeauty/discussions)
+
+---
+
+Made with care by the LYN Beauty Team
