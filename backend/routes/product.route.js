@@ -8,6 +8,7 @@ import {
 	getRecommendedProducts,
 	toggleFeaturedProduct,
 	updateProduct,
+	deleteMultipleProducts,
 } from "../controllers/product.controller.js";
 import { adminRoute, protectRoute } from "../middleware/auth.middleware.js";
 
@@ -19,7 +20,12 @@ router.get("/category/:category", getProductsByCategory);
 router.get("/recommendations", getRecommendedProducts);
 router.post("/", protectRoute, adminRoute, createProduct);
 router.patch("/:id", protectRoute, adminRoute, toggleFeaturedProduct);
+router.delete(
+	"/bulk-delete",
+	protectRoute,
+	adminRoute,
+	deleteMultipleProducts
+);
 router.delete("/:id", protectRoute, adminRoute, deleteProduct);
 router.put("/:id", updateProduct);
-
 export default router;

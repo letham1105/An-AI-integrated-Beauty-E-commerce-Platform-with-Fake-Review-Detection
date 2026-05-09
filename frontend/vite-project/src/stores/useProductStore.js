@@ -96,4 +96,57 @@ export const useProductStore = create((set) => ({
 			toast.error(error.response?.data?.error || "Failed to update product");
 		}
 	},
+		// BULK DELETE STATES
+		selectedProducts: [],
+		// SELECT / UNSELECT PRODUCT
+		toggleProductSelection: (productId) => {
+			set((state) => ({
+				selectedProducts: state.selectedProducts.includes(productId)
+					? state.selectedProducts.filter((id) => id !== productId)
+					: [...state.selectedProducts, productId],
+			}));
+		},
+	
+		// CLEAR ALL SELECTED
+		clearSelectedProducts: () =>
+			set({
+				selectedProducts: [],
+			}),
+	
+		// SELECT ALL PRODUCTS
+		selectAllProducts: () => {
+			set((state) => ({
+				selectedProducts: state.products.map((product) => product._id),
+			}));
+		},
+	deleteSelectedProducts: async () => {
+		set({ loading: true });
+	
+		try {
+			const selectedIds = useProductStore.getState().selectedProducts;
+	
+			await axios.delete("/products/bulk-delete", {
+				data: {
+					productIds: selectedIds,
+				},
+			});
+	
+			set((state) => ({
+				products: state.products.filter(
+					(product) => !selectedIds.includes(product._id)
+				),
+				selectedProducts: [],
+				loading: false,
+			}));
+	
+			toast.success("Selected products deleted successfully");
+		} catch (error) {
+			set({ loading: false });
+	
+			toast.error(
+				error.response?.data?.message || "Failed to delete products"
+			);
+		}
+	},
+	
 }));

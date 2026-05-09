@@ -1,61 +1,90 @@
-import { Minus, Plus, Trash } from "lucide-react";
+import { motion } from "framer-motion";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { useCartStore } from "../stores/useCartStore";
 
 const CartItem = ({ item }) => {
 	const { removeFromCart, updateQuantity } = useCartStore();
 
 	return (
-		<div className='rounded-lg border p-4 shadow-sm border-gray-70 bg-gray-900 md:p-6'>
-			<div className='space-y-4 md:flex md:items-center md:justify-between md:gap-6 md:space-y-0'>
-				<div className='shrink-0 md:order-1'>
-					<img className='h-20 md:h-32 rounded object-cover' src={item.image} />
-				</div>
-				<label className='sr-only'>Choose quantity:</label>
-
-				<div className='flex items-center justify-between md:order-3 md:justify-end'>
-					<div className='flex items-center gap-2'>
-						<button
-							className='inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border
-							 border-gray-600 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2
-							  focus:ring-black'
-							onClick={() => updateQuantity(item._id, item.quantity - 1)}
-						>
-							<Minus className='text-gray-300' />
-						</button>
-						<p>{item.quantity}</p>
-						<button
-							className='inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border
-							 border-gray-600 bg-gray-700 hover:bg-gray-600 focus:outline-none 
-						focus:ring-2 focus:ring-gray-500'
-							onClick={() => updateQuantity(item._id, item.quantity + 1)}
-						>
-							<Plus className='text-gray-300' />
-						</button>
-					</div>
-
-					<div className='text-end md:order-4 md:w-32'>
-						<p className='text-base font-bold text-white'>${item.price}</p>
-					</div>
+		<motion.div
+			whileHover={{ scale: 1.02 }}
+			transition={{ duration: 0.3 }}
+			className='overflow-hidden rounded-[28px] border border-[#f0ece4] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_12px_40px_rgba(212,175,55,0.12)]'
+		>
+			<div className='flex flex-col gap-6 p-5 md:flex-row md:items-center md:p-6'>
+				{/* Product Image */}
+				<div className='group relative overflow-hidden rounded-[24px] bg-[#fafaf8]'>
+					<img
+						src={item.image}
+						alt={item.name}
+						className='h-[220px] w-full object-cover transition-transform duration-700 group-hover:scale-105 md:h-[180px] md:w-[180px]'
+					/>
 				</div>
 
-				<div className='w-full min-w-0 flex-1 space-y-4 md:order-2 md:max-w-md'>
-					<p className='text-base font-medium text-white '>
-						{item.name}
-					</p>
-					<p className='text-sm text-gray-200'>{item.description}</p>
-
-					<div className='flex items-center gap-4'>
-						<button
-							className='inline-flex items-center text-sm font-medium text-red-400
-							 hover:text-red-300 hover:underline'
-							onClick={() => removeFromCart(item._id)}
+				{/* Product Info */}
+				<div className='flex flex-1 flex-col justify-between gap-6'>
+					<div className='space-y-3'>
+						<h3
+							className='text-2xl text-[#111]'
+							style={{ fontFamily: "'Playfair Display', serif" }}
 						>
-							<Trash />
-						</button>
+							{item.name}
+						</h3>
+
+						<p
+							className='text-sm leading-relaxed text-[#777]'
+							style={{ fontFamily: "'Inter', sans-serif" }}
+						>
+							{item.description}
+						</p>
+					</div>
+
+					<div className='flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between'>
+						{/* Quantity Controls */}
+						<div className='flex items-center gap-3'>
+							<button
+								onClick={() => updateQuantity(item._id, item.quantity - 1)}
+								className='flex h-10 w-10 items-center justify-center rounded-full border border-[#f0ece4] bg-[#fafaf8] text-[#111] transition-all duration-300 hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-black'
+							>
+								<Minus size={16} />
+							</button>
+
+							<span
+								className='min-w-[24px] text-center text-base text-[#111]'
+								style={{ fontFamily: "'Inter', sans-serif" }}
+							>
+								{item.quantity}
+							</span>
+
+							<button
+								onClick={() => updateQuantity(item._id, item.quantity + 1)}
+								className='flex h-10 w-10 items-center justify-center rounded-full border border-[#f0ece4] bg-[#fafaf8] text-[#111] transition-all duration-300 hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-black'
+							>
+								<Plus size={16} />
+							</button>
+						</div>
+
+						{/* Price + Remove */}
+						<div className='flex items-center justify-between gap-6'>
+							<p
+								className='text-xl text-[#111]'
+								style={{ fontFamily: "'Inter', sans-serif" }}
+							>
+								${item.price}
+							</p>
+
+							<button
+								onClick={() => removeFromCart(item._id)}
+								className='flex h-10 w-10 items-center justify-center rounded-full border border-[#f0ece4] text-[#777] transition-all duration-300 hover:border-red-200 hover:bg-red-50 hover:text-red-500'
+							>
+								<Trash2 size={18} />
+							</button>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
+		</motion.div>
 	);
 };
+
 export default CartItem;

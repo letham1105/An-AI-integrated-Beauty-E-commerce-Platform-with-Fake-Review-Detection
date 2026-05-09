@@ -1,258 +1,286 @@
-// import { motion } from "framer-motion";
-// import { Trash, Star } from "lucide-react";
-// import { useProductStore } from "../stores/useProductStore";
-
-// const ProductsList = () => {
-// 	const { deleteProduct, toggleFeaturedProduct, products } = useProductStore();
-
-// 	console.log("products", products);
-
-// 	return (
-// 		<motion.div
-// 			className='bg-gray-800 shadow-lg rounded-lg overflow-hidden max-w-4xl mx-auto'
-// 			initial={{ opacity: 0, y: 20 }}
-// 			animate={{ opacity: 1, y: 0 }}
-// 			transition={{ duration: 0.8 }}
-// 		>
-// 			<table className=' min-w-full divide-y divide-gray-700'>
-// 				<thead className='bg-gray-700'>
-// 					<tr>
-// 						<th
-// 							scope='col'
-// 							className='px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
-// 						>
-// 							Product
-// 						</th>
-// 						<th
-// 							scope='col'
-// 							className='px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
-// 						>
-// 							Price
-// 						</th>
-// 						<th
-// 							scope='col'
-// 							className='px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
-// 						>
-// 							Category
-// 						</th>
-
-// 						<th
-// 							scope='col'
-// 							className='px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
-// 						>
-// 							Featured
-// 						</th>
-// 						<th
-// 							scope='col'
-// 							className='px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
-// 						>
-// 							Actions
-// 						</th>
-// 					</tr>
-// 				</thead>
-
-// 				<tbody className='bg-gray-800 divide-y divide-gray-700'>
-// 					{products?.map((product) => (
-// 						<tr key={product._id} className='hover:bg-gray-700'>
-// 							<td className='px-6 py-4 whitespace-nowrap'>
-// 								<div className='flex items-center'>
-// 									<div className='flex-shrink-0 h-10 w-10'>
-// 										<img
-// 											className='h-10 w-10 rounded-full object-cover'
-// 											src={product.image}
-// 											alt={product.name}
-// 										/>
-// 									</div>
-// 									<div className='ml-4'>
-// 										<div className='text-sm font-medium text-white'>{product.name}</div>
-// 									</div>
-// 								</div>
-// 							</td>
-// 							<td className='px-6 py-4 whitespace-nowrap'>
-// 								<div className='text-sm text-gray-300'>${product.price.toFixed(2)}</div>
-// 							</td>
-// 							<td className='px-6 py-4 whitespace-nowrap'>
-// 								<div className='text-sm text-gray-300'>{product.category}</div>
-// 							</td>
-// 							<td className='px-6 py-4 whitespace-nowrap'>
-// 								<button
-// 									onClick={() => toggleFeaturedProduct(product._id)}
-// 									className={`p-1 rounded-full ${
-// 										product.isFeatured ? "bg-yellow-400 text-gray-900" : "bg-gray-600 text-gray-300"
-// 									} hover:bg-yellow-500 transition-colors duration-200`}
-// 								>
-// 									<Star className='h-5 w-5' />
-// 								</button>
-// 							</td>
-// 							<td className='px-6 py-4 whitespace-nowrap text-sm font-medium'>
-// 								<button
-// 									onClick={() => deleteProduct(product._id)}
-// 									className='text-red-400 hover:text-red-300'
-// 								>
-// 									<Trash className='h-5 w-5' />
-// 								</button>
-// 							</td>
-// 						</tr>
-// 					))}
-// 				</tbody>
-// 			</table>
-// 		</motion.div>
-// 	);
-// };
-// export default ProductsList;
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Trash, Star, Edit3 } from "lucide-react";
+import { Trash, Star, Edit3, CheckSquare } from "lucide-react";
 import { useProductStore } from "../stores/useProductStore";
 
 const ProductsList = () => {
-	const { deleteProduct, toggleFeaturedProduct, editProduct, products } = useProductStore();
-	const [editingProductId, setEditingProductId] = useState(null);
-	const [formData, setFormData] = useState({ name: "", price: "", category: "" });
+	const {
+		deleteProduct,
+		toggleFeaturedProduct,
+		editProduct,
+		products,
+		selectedProducts,
+		toggleProductSelection,
+		selectAllProducts,
+		clearSelectedProducts,
+		deleteSelectedProducts,
+	} = useProductStore();
 
-	// Xử lý nhấn nút "Edit"
+	const [editingProductId, setEditingProductId] = useState(null);
+	const [formData, setFormData] = useState({
+		name: "",
+		price: "",
+		category: "",
+	});
+
 	const handleEditClick = (product) => {
-		setEditingProductId(product._id); // Đặt sản phẩm đang chỉnh sửa
-		setFormData({ name: product.name, price: product.price, category: product.category }); // Gán dữ liệu ban đầu
+		setEditingProductId(product._id);
+
+		setFormData({
+			name: product.name,
+			price: product.price,
+			category: product.category,
+		});
 	};
 
-	// Xử lý thay đổi trong form
 	const handleFormChange = (e) => {
 		const { name, value } = e.target;
-		setFormData((prev) => ({ ...prev, [name]: value }));
+
+		setFormData((prev) => ({
+			...prev,
+			[name]: value,
+		}));
 	};
 
-	// Lưu chỉnh sửa
 	const handleSaveClick = async () => {
-		await editProduct(editingProductId, formData); // Cập nhật sản phẩm
-		setEditingProductId(null); // Thoát chế độ chỉnh sửa
+		await editProduct(editingProductId, formData);
+		setEditingProductId(null);
 	};
+
+	const isAllSelected =
+		products.length > 0 &&
+		selectedProducts.length === products.length;
 
 	return (
-		<motion.div
-			className="bg-gray-800 shadow-lg rounded-lg overflow-hidden max-w-4xl mx-auto"
-			initial={{ opacity: 0, y: 20 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.8 }}
+		<div
+			style={{
+				background: "#fafaf8",
+				minHeight: "100vh",
+				padding: "60px 20px",
+			}}
 		>
-			<table className="min-w-full divide-y divide-gray-700">
-				<thead className="bg-gray-700">
-					<tr>
-						<th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-							Product
-						</th>
-						<th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-							Price
-						</th>
-						<th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-							Category
-						</th>
-						<th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-							Featured
-						</th>
-						<th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-							Actions
-						</th>
-					</tr>
-				</thead>
-				<tbody className="bg-gray-800 divide-y divide-gray-700">
-					{products?.map((product) => (
-						<tr key={product._id} className="hover:bg-gray-700">
-							{/* Nếu đang chỉnh sửa sản phẩm */}
-							{editingProductId === product._id ? (
-								<>
-									<td className="px-6 py-4">
-										<input
-											type="text"
-											name="name"
-											value={formData.name}
-											onChange={handleFormChange}
-											className="bg-gray-700 text-white rounded p-2 w-full"
-										/>
-									</td>
-									<td className="px-6 py-4">
-										<input
-											type="number"
-											name="price"
-											value={formData.price}
-											onChange={handleFormChange}
-											className="bg-gray-700 text-white rounded p-2 w-full"
-										/>
-									</td>
-									<td className="px-6 py-4">
-										<input
-											type="text"
-											name="category"
-											value={formData.category}
-											onChange={handleFormChange}
-											className="bg-gray-700 text-white rounded p-2 w-full"
-										/>
-									</td>
-									<td className="px-6 py-4" colSpan={2}>
-										<button
-											onClick={handleSaveClick}
-											className="text-green-400 hover:text-green-300 mr-4"
-										>
-											Save
-										</button>
-										<button
-											onClick={() => setEditingProductId(null)}
-											className="text-red-400 hover:text-red-300"
-										>
-											Cancel
-										</button>
-									</td>
-								</>
-							) : (
-								<>
-									{/* Hiển thị sản phẩm bình thường */}
-									<td className="px-6 py-4">
-										<div className="flex items-center">
-											<img
-												className="h-10 w-10 rounded-full object-cover"
-												src={product.image}
-												alt={product.name}
-											/>
-											<div className="ml-4 text-sm font-medium text-white">
-												{product.name}
-											</div>
-										</div>
-									</td>
-									<td className="px-6 py-4 text-gray-300">${product.price.toFixed(2)}</td>
-									<td className="px-6 py-4 text-gray-300">{product.category}</td>
-									<td className="px-6 py-4">
-										<button
-											onClick={() => toggleFeaturedProduct(product._id)}
-											className={`p-1 rounded-full ${
-												product.isFeatured
-													? "bg-yellow-400 text-gray-900"
-													: "bg-gray-600 text-gray-300"
-											} hover:bg-yellow-500 transition-colors duration-200`}
-										>
-											<Star className="h-5 w-5" />
-										</button>
-									</td>
-									<td className="px-6 py-4 text-sm font-medium">
-										<button
-											onClick={() => handleEditClick(product)}
-											className="text-blue-400 hover:text-blue-300 mr-4"
-										>
-											<Edit3 className="h-5 w-5" />
-										</button>
-										<button
-											onClick={() => deleteProduct(product._id)}
-											className="text-red-400 hover:text-red-300"
-										>
-											<Trash className="h-5 w-5" />
-										</button>
-									</td>
-								</>
-							)}
-						</tr>
-					))}
-				</tbody>
-			</table>
-		</motion.div>
+			<style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter&display=swap');
+      `}</style>
+
+			<motion.div
+				className="max-w-6xl mx-auto bg-white border border-[#f0ece4] shadow-sm"
+				initial={{ opacity: 0, y: 20 }}
+				animate={{ opacity: 1, y: 0 }}
+			>
+				{/* Header */}
+				<div className="px-8 py-6 border-b border-[#f0ece4]">
+					<p className="text-[20px] tracking-[0.05em] uppercase text-[#d4af37] mb-2">
+						Manage Products
+					</p>
+				</div>
+
+				{/* Bulk Action Bar */}
+				<div className="px-8 py-4 border-b border-[#f0ece4] flex items-center justify-between bg-[#fcfbf8]">
+					<div className="flex items-center gap-5">
+						<button
+							onClick={() => {
+								if (isAllSelected) {
+									clearSelectedProducts();
+								} else {
+									selectAllProducts();
+								}
+							}}
+							className="flex items-center gap-2 text-sm text-[#666] hover:text-[#d4af37] transition"
+						>
+							<CheckSquare className="w-4 h-4" />
+
+							{isAllSelected ? "Unselect All" : "Select All"}
+						</button>
+
+						{selectedProducts.length > 0 && (
+							<p className="text-sm text-[#999] tracking-wide">
+								{selectedProducts.length} selected
+							</p>
+						)}
+					</div>
+
+					<button
+						onClick={deleteSelectedProducts}
+						disabled={selectedProducts.length === 0}
+						className={`flex items-center gap-2 px-5 py-2 text-sm border transition
+							${
+								selectedProducts.length > 0
+									? "border-red-500 text-red-500 hover:bg-red-500 hover:text-white"
+									: "border-gray-200 text-gray-300 cursor-not-allowed"
+							}
+						`}
+					>
+						<Trash className="w-4 h-4" />
+						Delete Selected
+					</button>
+				</div>
+
+				{/* Table */}
+				<div className="overflow-x-auto">
+					<table className="min-w-full text-sm font-[Inter]">
+						<thead>
+							<tr className="text-left text-[14px] uppercase tracking-widest text-[#999] border-b border-[#f0ece4]">
+								<th className="px-6 py-4">
+									<input
+										type="checkbox"
+										checked={isAllSelected}
+										onChange={() => {
+											if (isAllSelected) {
+												clearSelectedProducts();
+											} else {
+												selectAllProducts();
+											}
+										}}
+										className="accent-[#d4af37] w-4 h-4"
+									/>
+								</th>
+
+								<th className="px-6 py-4">Product</th>
+								<th className="px-6 py-4">Price</th>
+								<th className="px-6 py-4">Category</th>
+								<th className="px-6 py-4">Featured</th>
+								<th className="px-6 py-4">Actions</th>
+							</tr>
+						</thead>
+
+						<tbody>
+							{products?.map((product) => (
+								<tr
+									key={product._id}
+									className={`border-b border-[#f0ece4] transition
+										${
+											selectedProducts.includes(product._id)
+												? "bg-[#f8f4ea]"
+												: "hover:bg-[#fafaf8]"
+										}
+									`}
+								>
+									{editingProductId === product._id ? (
+										<>
+											<td className="px-6 py-4"></td>
+
+											<td className="px-6 py-4">
+												<input
+													name="name"
+													value={formData.name}
+													onChange={handleFormChange}
+													className="w-full border border-[#ede8df] px-3 py-2 bg-[#fafaf8] focus:border-[#d4af37] outline-none"
+												/>
+											</td>
+
+											<td className="px-6 py-4">
+												<input
+													type="number"
+													name="price"
+													value={formData.price}
+													onChange={handleFormChange}
+													className="w-full border border-[#ede8df] px-3 py-2 bg-[#fafaf8] focus:border-[#d4af37] outline-none"
+												/>
+											</td>
+
+											<td className="px-6 py-4">
+												<input
+													name="category"
+													value={formData.category}
+													onChange={handleFormChange}
+													className="w-full border border-[#ede8df] px-3 py-2 bg-[#fafaf8] focus:border-[#d4af37] outline-none"
+												/>
+											</td>
+
+											<td colSpan={2} className="px-6 py-4">
+												<button
+													onClick={handleSaveClick}
+													className="mr-4 text-[#d4af37] hover:underline"
+												>
+													Save
+												</button>
+
+												<button
+													onClick={() => setEditingProductId(null)}
+													className="text-gray-500 hover:underline"
+												>
+													Cancel
+												</button>
+											</td>
+										</>
+									) : (
+										<>
+											<td className="px-6 py-4">
+												<input
+													type="checkbox"
+													checked={selectedProducts.includes(
+														product._id
+													)}
+													onChange={() =>
+														toggleProductSelection(product._id)
+													}
+													className="accent-[#d4af37] w-4 h-4"
+												/>
+											</td>
+
+											<td className="px-6 py-4">
+												<div className="flex items-center gap-4">
+													<img
+														src={product.image}
+														className="w-12 h-12 object-cover border border-[#f0ece4]"
+													/>
+
+													<span className="font-[Playfair_Display] text-[#111]">
+														{product.name}
+													</span>
+												</div>
+											</td>
+
+											<td className="px-6 py-4 text-[#555]">
+												${product.price.toFixed(2)}
+											</td>
+
+											<td className="px-6 py-4 text-[#777]">
+												{product.category}
+											</td>
+
+											<td className="px-6 py-4">
+												<button
+													onClick={() =>
+														toggleFeaturedProduct(product._id)
+													}
+													className={`p-2 border transition ${
+														product.isFeatured
+															? "bg-[#d4af37] text-white border-[#d4af37]"
+															: "border-[#e8e2d9] text-[#999] hover:border-[#d4af37] hover:text-[#d4af37]"
+													}`}
+												>
+													<Star className="w-4 h-4" />
+												</button>
+											</td>
+
+											<td className="px-6 py-4 flex gap-4">
+												<button
+													onClick={() => handleEditClick(product)}
+													className="text-[#999] hover:text-[#d4af37]"
+												>
+													<Edit3 className="w-4 h-4" />
+												</button>
+
+												<button
+													onClick={() =>
+														deleteProduct(product._id)
+													}
+													className="text-[#999] hover:text-red-500"
+												>
+													<Trash className="w-4 h-4" />
+												</button>
+											</td>
+										</>
+									)}
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</motion.div>
+		</div>
 	);
 };
 

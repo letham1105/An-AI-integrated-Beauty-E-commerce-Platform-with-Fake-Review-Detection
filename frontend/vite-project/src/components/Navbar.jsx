@@ -1,148 +1,271 @@
-import { ShoppingCart, UserPlus, LogIn, LogOut, Lock, UserCircle } from "lucide-react";
+import { ShoppingCart, UserPlus, LogIn, LogOut, Lock, UserCircle, Search, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useUserStore } from "../stores/useUserStore";
 import { useCartStore } from "../stores/useCartStore";
+import { useState } from "react";
 
 const Navbar = () => {
   const { user, logout } = useUserStore();
   const isAdmin = user?.role === "admin";
   const { cart } = useCartStore();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  console.log("User data:", user); // Debug log để kiểm tra trạng thái user.
+  console.log("User data:", user);
 
   return (
-    <header className="fixed top-0 left-0 w-full bg-white bg-opacity-90 backdrop-blur-md  z-40 transition-all duration-300 border-b border-gray-100">
-      <div className="container mx-auto px-4 py-3">
-        <div className="flex flex-wrap justify-between items-center">
+    <>
+       <style>{`
+          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap');
+
+          .nav-link {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px; /* ⬆️ từ 14 → 15 */
+            font-weight: 400;
+            letter-spacing: 0.12em; /* ⬇️ từ 0.16 → 0.12 (đỡ bị giãn quá) */
+            text-transform: uppercase;
+            color: #111;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+          }
+
+          .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+          }
+
+          .nav-link:hover::after { width: 100%; }
+          .nav-link:hover { color: #d4af37; }
+
+          .nav-icon {
+            color: #111;
+            transition: color 0.3s, transform 0.3s;
+            cursor: pointer;
+          }
+
+          .nav-icon:hover {
+            color: #d4af37;
+            transform: scale(1.05); /* ✨ thêm nhẹ cho mượt */
+          }
+
+          .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; /* ⬆️ từ 22 → 24 */
+            font-weight: 400;
+            letter-spacing: 0.06em; /* ⬇️ nhẹ */
+            color: #111;
+            text-decoration: none;
+          }
+
+          .logo-accent {
+            color: #d4af37;
+            font-style: italic;
+          }
+
+          .btn-nav-primary {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px; /* ⬆️ từ 10 → 12 */
+            letter-spacing: 0.12em; /* ⬇️ từ 0.18 → 0.12 */
+            text-transform: uppercase;
+            color: #fff;
+            background: #111;
+            border: 1px solid #111;
+            padding: 10px 20px; /* ⬆️ cho cân */
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            cursor: pointer;
+          }
+
+          .btn-nav-primary:hover {
+            background: #d4af37;
+            border-color: #d4af37;
+            color: #fff;
+          }
+
+          .btn-nav-ghost {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px; /* ⬆️ từ 10 → 12 */
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #111;
+            background: transparent;
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+          }
+
+          .btn-nav-ghost:hover {
+            color: #d4af37;
+          }
+
+          .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100vh;
+            background: #fff;
+            z-index: 200;
+            padding: 90px 40px 40px; /* ⬆️ spacing đẹp hơn */
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            border-left: 1px solid #f0ece4;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .mobile-menu.open { transform: translateX(0); }
+
+          .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+          }
+
+          .mobile-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+          }
+        `}</style>
+
+      <header style={{
+        position: "fixed", top: 0, left: 0, width: "100%",
+        background: "rgba(255,255,255,0.96)",
+        backdropFilter: "blur(12px)",
+        zIndex: 100,
+        borderBottom: "1px solid #f0ece4",
+      }}>
+        <div style={{ maxWidth: "1400px", margin: "0 auto", padding: "0 40px", height: "72px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+
           {/* Logo */}
-          <Link to="/" className="text-2xl font-bold text-black items-center space-x-2 flex">
-            Lyn Store
+          <Link to="/" className="logo-text">
+            Lyn <span className="logo-accent">Beauty</span>
           </Link>
 
-          {/* Navigation */}
-          <nav className="flex flex-wrap items-center gap-4">
-            {/* Home Link */}
-            <Link
-              to="/"
-              className="text-black hover:text-gray-600 transition duration-300 ease-in-out"
-            >
-              Home
-            </Link>
-              {/* Home Link */}
-              <Link
-              to="/aboutus"
-              className="text-black hover:text-gray-600 transition duration-300 ease-in-out"
-            >
-              About us
-            </Link>
-            <Link
-              to="/contactus"
-              className="text-black hover:text-gray-600 transition duration-300 ease-in-out"
-            >
-              Contact us
-            </Link>
-            
+          {/* Desktop Nav */}
+          <nav style={{ display: "flex", alignItems: "center", gap: "40px" }} className="hidden md:flex">
+            <Link to="/" className="nav-link">Home</Link>
+            <Link to="/category/skincare" className="nav-link">Shop</Link>
+            <Link to="/aboutus" className="nav-link">About</Link>
+            <Link to="/contactus" className="nav-link">Contact</Link>
+          </nav>
 
+          {/* Right Icons */}
+          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
 
-            {/* Profile Link next to Home (Chỉ hiển thị cho người dùng không phải admin) */}
+            <button className="nav-icon hidden md:block" style={{ background: "none", border: "none", padding: 0 }}>
+              <Search size={17} />
+            </button>
+
             {user && !isAdmin && (
-              <Link
-                to="/profile"
-                className="text-gray-400 hover:text-gray-600 transition duration-300 ease-in-out flex items-center"
-              >
-                <UserCircle size={20} className="text-black" />
+              <Link to="/profile" className="nav-icon">
+                <UserCircle size={17} />
               </Link>
             )}
 
-            {/* Cart */}
             {user && (
-              <Link
-                to="/cart"
-                className="relative group text-black hover:text-gray-600 transition duration-300 ease-in-out"
-              >
-                <ShoppingCart className="inline-block mr-1 group-hover:text-black" size={20} />
-                <span className="hidden sm:inline">Cart</span>
+              <Link to="/cart" className="nav-icon" style={{ position: "relative" }}>
+                <ShoppingCart size={17} />
                 {cart.length > 0 && (
-                  <span
-                    className="absolute -top-2 -left-2 bg-gray-200 text-black rounded-full px-2 py-0.5 
-                    text-xs group-hover:bg-gray-400 transition duration-300 ease-in-out"
-                  >
+                  <span style={{
+                    position: "absolute", top: "-8px", right: "-8px",
+                    background: "#d4af37", color: "#fff",
+                    borderRadius: "50%", width: "16px", height: "16px",
+                    fontSize: "9px", display: "flex", alignItems: "center", justifyContent: "center",
+                    fontFamily: "'Inter', sans-serif", fontWeight: "500",
+                  }}>
                     {cart.length}
                   </span>
                 )}
               </Link>
             )}
-                   {/*OrderHistory*/} 
-           <a href="/order-history" className="hover:text-blue-300 flex items-center">
-        {/* Icon lịch sử mua hàng */}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-6 w-6 mr-2 text-black"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M8 6H16M8 10H16M10 14H14M5 7h14l1 12H4L5 7z"
-          />
-        </svg>
-      </a>
 
-            {/* Admin Dashboard */}
+            <a href="/order-history" className="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8 6H16M8 10H16M10 14H14M5 7h14l1 12H4L5 7z" />
+              </svg>
+            </a>
+
             {isAdmin && (
-              <Link
-                className="bg-gray-600 hover:bg-gray-600 text-white px-3 py-1 rounded-md font-medium transition duration-300 ease-in-out flex items-center"
-                to="/secret-dashboard"
-              >
-                <Lock className="inline-block mr-1" size={18} />
-                <span className="hidden sm:inline">Dashboard</span>
+              <Link to="/secret-dashboard" className="btn-nav-primary">
+                <Lock size={12} />
+                Dashboard
               </Link>
             )}
-    
 
-            {/* User Section */}
             {user ? (
-              <>
-                {/* Logout */}
-                <button
-                  className="bg-gray-800 hover:bg-gray-700 text-white py-2 px-4 
-                  rounded-md flex items-center transition duration-300 ease-in-out"
-                  onClick={logout}
-                >
-                  <LogOut size={18} />
-                  <span className="hidden sm:inline ml-2">Log Out</span>
-                </button>
-              </>
+              <button className="btn-nav-ghost" onClick={logout}>
+                <LogOut size={15} />
+                <span className="hidden sm:inline">Log Out</span>
+              </button>
             ) : (
-              <>
-                {/* Signup */}
-                <Link
-                  to="/signup"
-                  className="bg-gray-700 hover:bg-gray-600 text-white py-2 px-4 
-                  rounded-md flex items-center transition duration-300 ease-in-out"
-                >
-                  <UserPlus className="mr-2" size={18} />
+              <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                <Link to="/signup" className="btn-nav-ghost hidden sm:flex">
+                  <UserPlus size={14} />
                   Sign Up
                 </Link>
-
-                {/* Login */}
-                <Link
-                  to="/login"
-                  className="bg-gray-800 hover:bg-gray-700 text-white py-2 px-4 
-                  rounded-md flex items-center transition duration-300 ease-in-out"
-                >
-                  <LogIn className="mr-2" size={18} />
+                <Link to="/login" className="btn-nav-primary">
+                  <LogIn size={12} />
                   Login
                 </Link>
-              </>
+              </div>
             )}
-          </nav>
+
+            <button
+              className="md:hidden nav-icon"
+              style={{ background: "none", border: "none", padding: 0 }}
+              onClick={() => setMobileOpen(true)}
+            >
+              <Menu size={20} />
+            </button>
+          </div>
         </div>
+      </header>
+
+      {/* Mobile overlay */}
+      <div className={`mobile-overlay ${mobileOpen ? "open" : ""}`} onClick={() => setMobileOpen(false)} />
+
+      {/* Mobile menu */}
+      <div className={`mobile-menu ${mobileOpen ? "open" : ""}`}>
+        <button
+          onClick={() => setMobileOpen(false)}
+          style={{ position: "absolute", top: "28px", right: "28px", background: "none", border: "none", cursor: "pointer", color: "#111" }}
+        >
+          <X size={20} />
+        </button>
+        <span className="logo-text" style={{ fontSize: "18px", marginBottom: "8px" }}>
+          Lyn <span className="logo-accent">Beauty</span>
+        </span>
+        {[
+          { to: "/", label: "Home" },
+          { to: "/category/skincare", label: "Shop" },
+          { to: "/aboutus", label: "About" },
+          { to: "/contactus", label: "Contact" },
+        ].map(({ to, label }) => (
+          <Link key={label} to={to} className="nav-link" style={{ fontSize: "13px" }} onClick={() => setMobileOpen(false)}>
+            {label}
+          </Link>
+        ))}
       </div>
-    </header>
+    </>
   );
 };
 

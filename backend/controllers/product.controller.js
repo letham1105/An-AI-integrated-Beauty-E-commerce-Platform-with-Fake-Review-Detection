@@ -41,21 +41,16 @@ export const getFeaturedProducts = async (req, res) => {
 
 export const createProduct = async (req, res) => {
 	try {
-		const { name, description, price, image, category } = req.body;
+		const productData = { ...req.body };
 
-		let cloudinaryResponse = null;
-
-		if (image) {
-			cloudinaryResponse = await cloudinary.uploader.upload(image, { folder: "products" });
+		if (productData.image) {
+			const cloudinaryResponse = await cloudinary.uploader.upload(productData.image, {
+				folder: "products",
+			});
+			productData.image = cloudinaryResponse.secure_url;
 		}
 
-		const product = await Product.create({
-			name,
-			description,
-			price,
-			image: cloudinaryResponse?.secure_url ? cloudinaryResponse.secure_url : "",
-			category,
-		});
+		const product = await Product.create(productData);
 
 		res.status(201).json(product);
 	} catch (error) {
@@ -63,7 +58,6 @@ export const createProduct = async (req, res) => {
 		res.status(500).json({ message: "Server error", error: error.message });
 	}
 };
-
 export const deleteProduct = async (req, res) => {
 	try {
 		const product = await Product.findById(req.params.id);
@@ -195,5 +189,50 @@ export const updateProduct = async (req, res) => {
 	} catch (error) {
 		console.log("Error in updateProduct controller", error.message);
 		res.status(500).json({ message: "Server error", error: error.message });
+	}
+};
+export const deleteMultipleProducts = async (req, res) => {
+	try {
+		const { productIds } = req.body;
+
+		if (!productIds || productIds.length === 0) {
+			return res.status(400).json({
+				message: "No product IDs provided",
+			});
+		}
+
+		// Lấy danh sách sản phẩm trước để xóa ảnh Cloudinary
+		const products = await Product.find({
+			_id: { $in: productIds },
+		});
+
+		// Xóa ảnh trên Cloudinary
+		for (const product of products) {
+			if (product.image) {
+				const publicId = product.image.split("/").pop().split(".")[0];
+
+				try {
+					await cloudinary.uploader.destroy(`products/${publicId}`);
+				} catch (error) {
+					console.log("Cloudinary delete error:", error);
+				}
+			}
+		}
+
+		// Xóa products trong MongoDB
+		await Product.deleteMany({
+			_id: { $in: productIds },
+		});
+
+		res.json({
+			message: "Products deleted successfully",
+		});
+	} catch (error) {
+		console.log("Error in deleteMultipleProducts controller", error.message);
+
+		res.status(500).json({
+			message: "Server error",
+			error: error.message,
+		});
 	}
 };

@@ -2,7 +2,7 @@ import Order from "../models/order.model.js";
 
 export const createOrder = async (req, res) => {
     try {
-      const { userId, products, totalAmount } = req.body;
+      const { userId, products, totalAmount, customerEmail } = req.body;
   
       // Kiểm tra nếu userId không tồn tại
       if (!userId) {
@@ -14,6 +14,7 @@ export const createOrder = async (req, res) => {
         user: userId,
         products,
         totalAmount,
+        customerEmail,
       });
   
       await newOrder.save();

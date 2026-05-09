@@ -80,112 +80,190 @@ function App() {
 				
 			</div>
 			<Toaster />
-      <footer className="bg-gradient-to-r from-gray-800 via-gray-900 to-black text-gray-400 py-12">
-  <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
-    {/* Logo và mô tả */}
-    <div>
-      <h2 className="text-white text-3xl font-bold mb-6">Lyn Store</h2>
-      <p className="text-gray-300 leading-relaxed">
-        Discover your style with Lyn Store. Experience seamless shopping and premium quality products tailored for you. Shop now and redefine your choices!
-      </p>
-    </div>
+      <footer style={{ background: "#111", color: "#ccc", fontFamily: "'Inter', sans-serif" }}>
+  <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap');
 
-    {/* Liên kết nhanh */}
-    <div>
-      <h3 className="text-gray-100 text-xl font-semibold mb-4 border-b border-gray-600 pb-2">
-        Quick Links
-      </h3>
-      <ul className="space-y-3">
-        <li>
-          <a href="/" className="hover:text-teal-400 transition duration-300">
-            Home
-          </a>
-        </li>
-        <li>
-          <a href="/cart" className="hover:text-teal-400 transition duration-300">
-            Cart
-          </a>
-        </li>
-        <li>
-          <a href="/category" className="hover:text-teal-400 transition duration-300">
-            Category
-          </a>
-        </li>
-        <li>
-          <a href="/contact" className="hover:text-teal-400 transition duration-300">
-            Contact
-          </a>
-        </li>
-      </ul>
-    </div>
+    .ft-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: block;
+    }
 
-    {/* Mạng xã hội và ảnh */}
-    <div className="flex flex-col items-start">
-      <h3 className="text-gray-100 text-xl font-semibold mb-4 border-b border-gray-600 pb-2">
-        Follow Us
-      </h3>
-      {/* Icon mạng xã hội */}
-      <div className="flex space-x-6 mb-6">
-        <a
-          href="https://facebook.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gray-400 hover:text-blue-500 transition duration-300"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M22.676 0H1.325C.593 0 0 .592 0 1.324v21.352C0 23.408.593 24 1.325 24h11.495v-9.294H9.692V11.09h3.128V8.414c0-3.1 1.893-4.787 4.658-4.787 1.325 0 2.463.099 2.795.143v3.24h-1.917c-1.505 0-1.796.715-1.796 1.764v2.31h3.587l-.467 3.617h-3.12V24h6.116c.732 0 1.324-.592 1.324-1.324V1.324C24 .592 23.408 0 22.676 0z" />
-          </svg>
-        </a>
-        <a
-          href="https://twitter.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gray-400 hover:text-blue-400 transition duration-300"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M23.633 4.833c-.835.37-1.73.617-2.675.725a4.682 4.682 0 0 0 2.063-2.574 9.275 9.275 0 0 1-2.96 1.13 4.656 4.656 0 0 0-7.924 4.244 13.194 13.194 0 0 1-9.548-4.838 4.653 4.653 0 0 0 1.444 6.207A4.61 4.61 0 0 1 .94 9.58v.058a4.656 4.656 0 0 0 3.733 4.564 4.602 4.602 0 0 1-2.095.08 4.658 4.658 0 0 0 4.348 3.243A9.343 9.343 0 0 1 .585 19.74 13.206 13.206 0 0 0 7.17 21c8.89 0 13.755-7.368 13.755-13.755 0-.21 0-.42-.014-.63a9.882 9.882 0 0 0 2.422-2.52z" />
-          </svg>
-        </a>
-        <a
-          href="https://instagram.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gray-400 hover:text-pink-500 transition duration-300"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M7.75 2A5.75 5.75 0 0 0 2 7.75v8.5A5.75 5.75 0 0 0 7.75 22h8.5A5.75 5.75 0 0 0 22 16.25v-8.5A5.75 5.75 0 0 0 16.25 2h-8.5zm0 1.5h8.5a4.25 4.25 0 0 1 4.25 4.25v8.5a4.25 4.25 0 0 1-4.25 4.25h-8.5A4.25 4.25 0 0 1 3.5 16.25v-8.5A4.25 4.25 0 0 1 7.75 3.5zm4.25 3A5.25 5.25 0 1 0 17.25 12 5.26 5.26 0 0 0 12 6.5zm0 1.5a3.75 3.75 0 1 1-3.75 3.75A3.75 3.75 0 0 1 12 8zm4.75-2.75a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25z" />
-          </svg>
-        </a>
+    .ft-link:hover {
+      color: #d4af37;
+    }
+
+    .ft-social {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .ft-social:hover {
+      border-color: #d4af37;
+      color: #d4af37;
+      transform: scale(1.05);
+    }
+
+    .ft-col-heading {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fff;
+      font-weight: 500;
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #222;
+    }
+  `}</style>
+
+  {/* Main footer */}
+  <div style={{
+    maxWidth: "1400px",
+    margin: "0 auto",
+    padding: "80px 40px 60px",
+    display: "grid",
+    gridTemplateColumns: "1.6fr 1fr 1fr 1fr",
+    gap: "60px"
+  }}>
+
+    {/* Brand */}
+    <div>
+      <div style={{
+        fontFamily: "'Playfair Display', serif",
+        fontSize: "26px",
+        color: "#fff",
+        letterSpacing: "0.06em",
+        marginBottom: "20px"
+      }}>
+        Lyn <em style={{ color: "#d4af37", fontStyle: "italic" }}>Beauty</em>
       </div>
-      <p>Featured Product</p> <br/>
-      {/* Hình ảnh dạng hình vuông */}
-      <div className="grid grid-cols-2 gap-2 w-90">
-  <img
-    src="https://i.pinimg.com/control2/736x/6a/01/73/6a01731db8a625968d3adf2a8e09b4d3.jpg"
-    alt="Product 1"
-    className="w-full h-14 object-cover rounded-lg"
-  />
-  <img
-    src="https://i.pinimg.com/control2/736x/8c/d2/37/8cd2371ec10fde39072b7a7abdd9f419.jpg"
-    alt="Product 2"
-    className="w-full h-14 object-cover rounded-lg"
-  />
-  <img
-    src="https://i.pinimg.com/control2/736x/79/f0/d2/79f0d2951f7905101e44905d96c8aa06.jpg"
-    alt="Product 3"
-    className="w-full h-14 object-cover rounded-lg"
-  />
-  <img
-    src="https://i.pinimg.com/236x/95/c9/35/95c935c52f85147e1723df08e7de7de0.jpg"
-    alt="Product 4"
-    className="w-full h-14 object-cover rounded-lg"
-  />
-</div>
 
+      <p style={{
+        fontSize: "14px",
+        fontWeight: "400",
+        color: "#bbb",
+        lineHeight: "1.8",
+        maxWidth: "260px",
+        marginBottom: "32px"
+      }}>
+        Premium skincare and cosmetics crafted with the finest ingredients. Beauty made simple, pure, and intentional.
+      </p>
+
+      <div style={{ display: "flex", gap: "10px" }}>
+        {["facebook", "instagram", "tiktok"].map((type, i) => (
+          <a key={i} href="#" className="ft-social">
+            <span style={{ fontSize: "12px" }}>{type[0].toUpperCase()}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {/* Explore */}
+    <div>
+      <p className="ft-col-heading">Explore</p>
+      <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <a href="/" className="ft-link">Home</a>
+        <a href="/category/skincare" className="ft-link">Shop</a>
+        <a href="/aboutus" className="ft-link">About Us</a>
+        <a href="/contactus" className="ft-link">Contact</a>
+      </div>
+    </div>
+
+    {/* Support */}
+    <div>
+      <p className="ft-col-heading">Support</p>
+      <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <a href="/order-history" className="ft-link">Order History</a>
+        <a href="/cart" className="ft-link">My Cart</a>
+        <a href="/profile" className="ft-link">My Account</a>
+        <a href="/contactus" className="ft-link">Help Center</a>
+      </div>
+    </div>
+
+    {/* Featured */}
+    <div>
+      <p className="ft-col-heading">Featured</p>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
+        {[
+          "https://images.unsplash.com/photo-1607748862156-7c548e7e98f4?w=200",
+          "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=200",
+          "https://images.unsplash.com/photo-1583241475880-083f84372725?w=200",
+          "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=200",
+        ].map((src, i) => (
+          <img
+            key={i}
+            src={src}
+            alt=""
+            style={{
+              width: "100%",
+              aspectRatio: "1",
+              objectFit: "cover",
+              opacity: 0.7,
+              transition: "all 0.3s"
+            }}
+            onMouseEnter={e => {
+              e.target.style.opacity = "1";
+              e.target.style.transform = "scale(1.05)";
+            }}
+            onMouseLeave={e => {
+              e.target.style.opacity = "0.7";
+              e.target.style.transform = "scale(1)";
+            }}
+          />
+        ))}
+      </div>
     </div>
   </div>
-  <div className="text-center text-gray-500 mt-8">
-    © 2024 Lyn Store. All Rights Reserved.
+
+  {/* Divider */}
+  <div style={{
+    maxWidth: "1400px",
+    margin: "0 auto",
+    padding: "0 40px"
+  }}>
+    <div style={{
+      height: "1px",
+      background: "linear-gradient(to right, transparent, #d4af37, transparent)"
+    }} />
+  </div>
+
+  {/* Bottom */}
+  <div style={{
+    maxWidth: "1400px",
+    margin: "0 auto",
+    padding: "24px 40px",
+    display: "flex",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: "12px"
+  }}>
+    <p style={{
+      fontSize: "12px",
+      color: "#aaa",
+      margin: 0,
+      letterSpacing: "0.05em"
+    }}>
+      © 2024 Lyn Beauty. All rights reserved.
+    </p>
+
+    <div style={{ display: "flex", gap: "24px" }}>
+      <a href="#" className="ft-link" style={{ fontSize: "12px" }}>Privacy</a>
+      <a href="#" className="ft-link" style={{ fontSize: "12px" }}>Terms</a>
+      <a href="#" className="ft-link" style={{ fontSize: "12px" }}>Cookies</a>
+    </div>
   </div>
 </footer>
 

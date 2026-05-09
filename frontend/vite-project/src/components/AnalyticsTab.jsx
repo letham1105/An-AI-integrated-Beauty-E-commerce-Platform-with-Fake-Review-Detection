@@ -2,7 +2,16 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import axios from "../lib/axios";
 import { Users, Package, ShoppingCart, DollarSign } from "lucide-react";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import {
+	LineChart,
+	Line,
+	XAxis,
+	YAxis,
+	CartesianGrid,
+	Tooltip,
+	Legend,
+	ResponsiveContainer,
+} from "recharts";
 
 const AnalyticsTab = () => {
 	const [analyticsData, setAnalyticsData] = useState({
@@ -31,91 +40,96 @@ const AnalyticsTab = () => {
 	}, []);
 
 	if (isLoading) {
-		return <div>Loading...</div>;
+		return <div className="text-center py-20 text-gray-500">Loading...</div>;
 	}
 
 	return (
-		<div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-			<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8'>
-				<AnalyticsCard
-					title='Total Users'
-					value={analyticsData.users.toLocaleString()}
-					icon={Users}
-					color='from-emerald-500 to-teal-700'
-				/>
-				<AnalyticsCard
-					title='Total Products'
-					value={analyticsData.products.toLocaleString()}
-					icon={Package}
-					color='from-emerald-500 to-green-700'
-				/>
-				<AnalyticsCard
-					title='Total Sales'
-					value={analyticsData.totalSales.toLocaleString()}
-					icon={ShoppingCart}
-					color='from-emerald-500 to-cyan-700'
-				/>
-				<AnalyticsCard
-					title='Total Revenue'
-					value={`$${analyticsData.totalRevenue.toLocaleString()}`}
-					icon={DollarSign}
-					color='from-emerald-500 to-lime-700'
-				/>
+		<div style={{ background: "#fafaf8", minHeight: "100vh", padding: "60px 20px" }}>
+			<style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter&display=swap');
+      `}</style>
+
+			<div className="max-w-7xl mx-auto">
+				{/* Header */}
+				<div className="mb-10">
+					<p className="text-[20px] tracking-[0.05em] uppercase text-[#d4af37] mb-2 font-[Inter] ">
+						Analytics Overview
+					</p>
+				</div>
+
+				{/* Cards */}
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+					<AnalyticsCard title="Total Users" value={analyticsData.users.toLocaleString()} icon={Users} />
+					<AnalyticsCard title="Total Products" value={analyticsData.products.toLocaleString()} icon={Package} />
+					<AnalyticsCard title="Total Sales" value={analyticsData.totalSales.toLocaleString()} icon={ShoppingCart} />
+					<AnalyticsCard title="Total Revenue" value={`$${analyticsData.totalRevenue.toLocaleString()}`} icon={DollarSign} />
+				</div>
+
+				{/* Chart */}
+				<motion.div
+					className="bg-white border border-[#f0ece4] p-8"
+					initial={{ opacity: 0, y: 20 }}
+					animate={{ opacity: 1, y: 0 }}
+				>
+					<h3 className="font-[Playfair_Display] text-xl text-[#111] mb-6">
+						Sales & Revenue
+					</h3>
+
+					<ResponsiveContainer width="100%" height={400}>
+						<LineChart data={dailySalesData}>
+							<CartesianGrid stroke="#eee" strokeDasharray="3 3" />
+							<XAxis dataKey="name" stroke="#999" />
+							<YAxis yAxisId="left" stroke="#999" />
+							<YAxis yAxisId="right" orientation="right" stroke="#999" />
+							<Tooltip />
+							<Legend />
+
+							<Line
+								yAxisId="left"
+								type="monotone"
+								dataKey="sales"
+								stroke="#d4af37"
+								strokeWidth={2}
+								name="Sales"
+							/>
+
+							<Line
+								yAxisId="right"
+								type="monotone"
+								dataKey="revenue"
+								stroke="#111"
+								strokeWidth={2}
+								name="Revenue"
+							/>
+						</LineChart>
+					</ResponsiveContainer>
+				</motion.div>
 			</div>
-			<motion.div
-				className='bg-gray-800/60 rounded-lg p-6 shadow-lg'
-				initial={{ opacity: 0, y: 20 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={{ duration: 0.5, delay: 0.25 }}
-			>
-				<ResponsiveContainer width='100%' height={400}>
-					<LineChart data={dailySalesData}>
-						<CartesianGrid strokeDasharray='3 3' />
-						<XAxis dataKey='name' stroke='#FFFFFF' />
-						<YAxis yAxisId='left' stroke='#FFFFFF' />
-						<YAxis yAxisId='right' orientation='right' stroke='#FFFFFF' />
-						<Tooltip />
-						<Legend />
-						<Line
-							yAxisId='left'
-							type='monotone'
-							dataKey='sales'
-							stroke='#000000'
-							activeDot={{ r: 8 }}
-							name='Sales'
-						/>
-						<Line
-							yAxisId='right'
-							type='monotone'
-							dataKey='revenue'
-							stroke='#000000'
-							activeDot={{ r: 8 }}
-							name='Revenue'
-						/>
-					</LineChart>
-				</ResponsiveContainer>
-			</motion.div>
 		</div>
 	);
 };
+
 export default AnalyticsTab;
 
-const AnalyticsCard = ({ title, value, icon: Icon, color }) => (
+const AnalyticsCard = ({ title, value, icon: Icon }) => (
 	<motion.div
-		className={`bg-gray-800 rounded-lg p-6 shadow-lg overflow-hidden relative ${color}`}
+		className="bg-white border border-[#f0ece4] p-6 relative hover:shadow-md transition"
 		initial={{ opacity: 0, y: 20 }}
 		animate={{ opacity: 1, y: 0 }}
-		transition={{ duration: 0.5 }}
 	>
-		<div className='flex justify-between items-center'>
-			<div className='z-10'>
-				<p className='text-white text-sm mb-1 font-semibold'>{title}</p>
-				<h3 className='text-white text-3xl font-bold'>{value}</h3>
+		<div className="flex justify-between items-center">
+			<div>
+				<p className="text-xs uppercase tracking-widest text-[#999] mb-2 font-[Inter]">
+					{title}
+				</p>
+				<h3 className="text-2xl font-[Playfair_Display] text-[#111]">
+					{value}
+				</h3>
 			</div>
-		</div>
-		<div className='absolute inset-0 bg-gradient-to-br from-white to-white opacity-30' />
-		<div className='absolute -bottom-4 -right-4 text-white opacity-50'>
-			<Icon className='h-32 w-32' />
+
+			<div className="text-[#d4af37]">
+				<Icon className="w-6 h-6" />
+			</div>
 		</div>
 	</motion.div>
 );
