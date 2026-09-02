@@ -350,13 +350,13 @@ LYN Beauty is a modern e-commerce platform specializing in beauty products, inte
 ### Home Page
 ![Home Page](./Screenshot%20from%202026-05-09%2018-32-04.png)
 
-### About shop
+### About Shop
 ![Product Catalog](./Screenshot%20from%202026-05-09%2018-33-47.png)
 
-### About shop
+### About Shop
 ![Product Detail](./Screenshot%20from%202026-05-09%2018-34-06.png)
 
-### Contact us
+### Contact Us
 ![Shopping Cart](./Screenshot%20from%202026-05-09%2018-35-36.png)
 
 ### Checkout
@@ -365,7 +365,7 @@ LYN Beauty is a modern e-commerce platform specializing in beauty products, inte
 ### Order History
 ![Order History](./Screenshot%20from%202026-05-09%2018-36-07.png)
 
-### Create product
+### Create Product
 ![Admin Dashboard](./Screenshot%20from%202026-05-09%2018-36-34.png)
 
 ### Product Management
@@ -374,26 +374,26 @@ LYN Beauty is a modern e-commerce platform specializing in beauty products, inte
 ### User Management
 ![Create Product](./Screenshot%20from%202026-05-09%2018-36-56.png)
 
-### Fraud Detection — Flagged Review
+### Analytics and Statistics
 ![Fraud Detected](./Screenshot%20from%202026-05-09%2018-37-06.png)
 
 This screenshot shows the fraud detection system identifying a suspicious review. The model has flagged the review as potentially fake, displaying a warning label and the contributing risk factors such as rating anomaly, short review length, and behavioral pattern mismatch.
 
-### Fraud Detection — Legitimate Review
+### Payment Page
 ![Review Passed](./Screenshot%20from%202026-05-09%2018-37-31.png)
 
 This screenshot shows a review that passed the fraud detection check. The system has verified that the review meets authenticity criteria across all evaluated features, including sentiment consistency, user history, and timing patterns.
 
-### Add Review
+### Product Detail
 ![Add Review](./Screenshot%20from%202026-05-09%2018-37-59.png)
 
-### Analytics and Statistics
+### Add Reviews
 ![Analytics](./Screenshot%20from%202026-05-09%2018-38-11.png)
 
-### Coupon Management
+### Fraud detection
 ![Coupons](./Screenshot%20from%202026-05-09%2018-38-27.png)
 
-### User Management
+### Fraud detection
 ![Users](./Screenshot%20from%202026-05-09%2018-38-55.png)
 
 ## Project Architecture
