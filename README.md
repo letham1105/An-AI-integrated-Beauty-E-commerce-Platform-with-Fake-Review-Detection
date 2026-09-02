@@ -623,8 +623,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 For questions or issues:
 - Email: letham10122005@gmail.com
-- Issues: [GitHub Issues](letham10122005@gmail.com)
-- Discussions: [GitHub Discussions](letham10122005@gmail.com)
+
 
 ---
 
