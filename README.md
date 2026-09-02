@@ -350,13 +350,13 @@ LYN Beauty is a modern e-commerce platform specializing in beauty products, inte
 ### Home Page
 ![Home Page](./Screenshot%20from%202026-05-09%2018-32-04.png)
 
-### Product Catalog
+### About shop
 ![Product Catalog](./Screenshot%20from%202026-05-09%2018-33-47.png)
 
-### Product Detail
+### About shop
 ![Product Detail](./Screenshot%20from%202026-05-09%2018-34-06.png)
 
-### Shopping Cart
+### Contact us
 ![Shopping Cart](./Screenshot%20from%202026-05-09%2018-35-36.png)
 
 ### Checkout
@@ -365,13 +365,13 @@ LYN Beauty is a modern e-commerce platform specializing in beauty products, inte
 ### Order History
 ![Order History](./Screenshot%20from%202026-05-09%2018-36-07.png)
 
-### Admin Dashboard
+### Create product
 ![Admin Dashboard](./Screenshot%20from%202026-05-09%2018-36-34.png)
 
 ### Product Management
 ![Product Management](./Screenshot%20from%202026-05-09%2018-36-45.png)
 
-### Create Product
+### User Management
 ![Create Product](./Screenshot%20from%202026-05-09%2018-36-56.png)
 
 ### Fraud Detection — Flagged Review
