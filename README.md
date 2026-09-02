@@ -377,12 +377,8 @@ LYN Beauty is a modern e-commerce platform specializing in beauty products, inte
 ### Analytics and Statistics
 ![Fraud Detected](./Screenshot%20from%202026-05-09%2018-37-06.png)
 
-This screenshot shows the fraud detection system identifying a suspicious review. The model has flagged the review as potentially fake, displaying a warning label and the contributing risk factors such as rating anomaly, short review length, and behavioral pattern mismatch.
-
 ### Payment Page
 ![Review Passed](./Screenshot%20from%202026-05-09%2018-37-31.png)
-
-This screenshot shows a review that passed the fraud detection check. The system has verified that the review meets authenticity criteria across all evaluated features, including sentiment consistency, user history, and timing patterns.
 
 ### Product Detail
 ![Add Review](./Screenshot%20from%202026-05-09%2018-37-59.png)
@@ -392,10 +388,11 @@ This screenshot shows a review that passed the fraud detection check. The system
 
 ### Fraud detection
 ![Coupons](./Screenshot%20from%202026-05-09%2018-38-27.png)
+This screenshot shows the fraud detection system identifying a suspicious review. The model has flagged the review as potentially fake, displaying a warning label and the contributing risk factors such as rating anomaly, short review length, and behavioral pattern mismatch.
 
 ### Fraud detection
 ![Users](./Screenshot%20from%202026-05-09%2018-38-55.png)
-
+This screenshot shows a review that passed the fraud detection check. The system has verified that the review meets authenticity criteria across all evaluated features, including sentiment consistency, user history, and timing patterns.
 ## Project Architecture
 
 ```
